@@ -1,0 +1,54 @@
+# The regex engines of the tutorial. Used by tools/test-docs.py.
+#
+#   docker compose up -d --build --wait      start
+#   docker compose down                      stop and delete the data
+#
+# No ports are published, so nothing collides with other servers on your computer.
+# The password is a throw-away value for local use.
+name: regexp-tutorial
+
+services:
+  toolbox:
+    build: docker/toolbox
+    init: true
+    volumes: ["./data:/data:ro"]
+
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_PASSWORD: tutorial-pw}
+    volumes: ["./data:/data:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    environment: {MYSQL_ROOT_PASSWORD: tutorial-pw, MYSQL_DATABASE: tutorial}
+    volumes: ["./data:/data:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=tutorial-pw mysql -h 127.0.0.1 -uroot tutorial -e 'SELECT 1'"]
+      interval: 3s
+      retries: 40
+
+  mariadb:
+    image: mariadb:11
+    environment: {MARIADB_ROOT_PASSWORD: tutorial-pw, MARIADB_DATABASE: tutorial}
+    volumes: ["./data:/data:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=tutorial-pw mariadb -h 127.0.0.1 -uroot tutorial -e 'SELECT 1'"]
+      interval: 3s
+      retries: 40
+
+  neo4j:
+    image: neo4j:2026.11.0-community
+    environment:
+      NEO4J_AUTH: neo4j/tutorial-pw
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_server_memory_heap_max__size: 768m
+      NEO4J_server_memory_pagecache_size: 128m
+    volumes: ["./data:/import:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p tutorial-pw 'RETURN 1' || exit 1"]
+      interval: 5s
+      retries: 40
