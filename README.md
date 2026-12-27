@@ -3,7 +3,7 @@
 One idea, many tools: how regular expressions work, how the dialects differ, and how to use
 them safely. Start with [docs/_index.md](docs/_index.md).
 
-- Website, once published: https://regexp-tutorial.molnar.ai (Hugo, GitHub Pages)
+- Website, once published: https://regular-expressions.molnar.ai (Hugo, GitHub Pages)
 - ARC wiki, once published: namespace `tutorials:regexp` (DokuWiki)
 
 | Group | Chapter |
