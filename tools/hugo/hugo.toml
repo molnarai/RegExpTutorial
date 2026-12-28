@@ -11,9 +11,15 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   org = "molnar"
   chat = true
 
-# Besides index.html, publish index.json: the text that the chat widget searches.
+# How the tutorial appears on https://www.molnar.ai/learn/. Its picture: tools/hugo/assets/imgs/tiles/regular-expressions.png (3:2)
+[params.catalog]
+  id = "regular-expressions"
+  summary = "Describe sets of strings in a compact notation."
+  topics = ["regex"]
+
+# Besides index.html, publish index.json (the text that the chat widget searches) and catalog.json (for the Learn page).
 [outputs]
-  home = ["html", "json"]
+  home = ["html", "json", "catalog"]
 
 [markup.goldmark.renderer]
   unsafe = false
